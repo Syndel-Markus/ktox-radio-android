@@ -1,0 +1,12 @@
+KTOX Radio plays the KTOX Icecast streams from ktox.in.
+
+<ul>
+<li><b>KTOX Live</b> with automatic fallback to the Auto-DJ when the live show is off air</li>
+<li><b>KTOX SDR</b> live radio-receiver stream</li>
+<li>Any other live streams on the server are discovered automatically</li>
+<li>Adjustable buffer (default 5 seconds) for weak cellular signal</li>
+<li>Automatic reconnect, Wi-Fi/cellular hand-off, now-playing song titles, lock-screen and Bluetooth controls</li>
+<li>Shows codec, sample rate, bitrate and channels</li>
+</ul>
+
+No ads, no trackers, no Google services.

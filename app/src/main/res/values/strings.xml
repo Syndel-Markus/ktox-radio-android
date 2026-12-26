@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KTOX Radio</string>
+    <string name="tagline">Goth · EDM · Industrial · Metal</string>
+    <string name="now_playing">NOW PLAYING</string>
+    <string name="official_streams">OFFICIAL STREAMS</string>
+    <string name="other_streams">OTHER LIVE STREAMS</string>
+    <string name="no_other_streams">No other live streams right now.</string>
+    <string name="nothing_playing">Nothing playing</string>
+    <string name="tap_to_play">Tap a station to start listening</string>
+    <string name="no_title">On air</string>
+    <string name="loading">Loading stations…</string>
+    <string name="updated_at">Updated %1$s · %2$s · auto-refresh every 15 s</string>
+    <string name="update_failed">Couldn\'t reach ktox.in at %1$s (%2$s)</string>
+    <string name="refresh">Refresh stations</string>
+    <string name="buffer_settings">Buffer settings</string>
+    <string name="buffer_label">Buffer: %1$s  ·  tap to change</string>
+    <string name="buffer_title">Playback buffer</string>
+    <string name="buffer_help">How much audio to load before playback starts (and after a dropout). Bigger = steadier on weak cell signal, smaller = faster start and less delay. Default is 5 s.</string>
+    <string name="apply">Apply</string>
+    <string name="reset_default">Default (5 s)</string>
+    <string name="stop">Stop %1$s</string>
+    <string name="stop_short">Stop</string>
+    <string name="play_station">Play %1$s</string>
+    <string name="logo">KTOX Radio logo</string>
+    <plurals name="listeners">
+        <item quantity="one">%d listening</item>
+        <item quantity="other">%d listening</item>
+    </plurals>
+</resources>

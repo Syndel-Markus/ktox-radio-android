@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- radio waves -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M47,30a10,10 0 0,0 0,14M61,30a10,10 0 0,1 0,14" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round"
+        android:pathData="M41,25a17,17 0 0,0 0,24M67,25a17,17 0 0,1 0,24" />
+    <!-- tower -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M54,41L44,74M54,41L64,74M49.5,56h9M47.5,63h13M45.5,70h17M49.5,56L60.5,63M58.5,56L47.5,63M47.5,63L62.5,70M60.5,63L45.5,70" />
+    <!-- beacon -->
+    <path android:fillColor="#FFFFFF" android:pathData="M50,37a4,4 0 1,0 8,0a4,4 0 1,0 -8,0" />
+    <!-- KTOX badge with waveform -->
+    <path android:fillColor="#FFFFFF" android:pathData="M36,74h36a2,2 0 0,1 2,2v6a2,2 0 0,1 -2,2h-36a2,2 0 0,1 -2,-2v-6a2,2 0 0,1 2,-2z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M37,79h3l2,-3l3,6l3,-5l2,3l3,-4l3,5l2,-3l3,4l2,-2l3,0" />
+</vector>

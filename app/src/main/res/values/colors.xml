@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ktox_bg">#FF0E0E12</color>
+    <color name="ktox_surface">#FF17171D</color>
+    <color name="ktox_surface_high">#FF22222A</color>
+    <color name="ktox_outline">#FF2E2E38</color>
+    <color name="ktox_crimson">#FFC81D3A</color>
+    <color name="ktox_crimson_bright">#FFFF3355</color>
+    <color name="ktox_toxic">#FF39FF14</color>
+    <color name="ktox_amber">#FFFFB300</color>
+    <color name="ktox_text">#FFF2F2F5</color>
+    <color name="ktox_text_dim">#FFB4B4C0</color>
+    <color name="ktox_muted">#FF7A7A88</color>
+</resources>

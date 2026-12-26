@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KTOXRadio" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/ktox_crimson</item>
+        <item name="colorOnPrimary">@color/ktox_text</item>
+        <item name="colorPrimaryContainer">@color/ktox_crimson</item>
+        <item name="colorOnPrimaryContainer">@color/ktox_text</item>
+        <item name="colorSecondary">@color/ktox_toxic</item>
+        <item name="colorOnSecondary">@color/ktox_bg</item>
+        <item name="colorTertiary">@color/ktox_toxic</item>
+        <item name="colorSurface">@color/ktox_surface</item>
+        <item name="colorOnSurface">@color/ktox_text</item>
+        <item name="colorSurfaceVariant">@color/ktox_surface_high</item>
+        <item name="colorOnSurfaceVariant">@color/ktox_text_dim</item>
+        <item name="colorOutline">@color/ktox_outline</item>
+        <item name="android:colorBackground">@color/ktox_bg</item>
+        <item name="android:windowBackground">@color/ktox_bg</item>
+        <item name="android:statusBarColor">@color/ktox_bg</item>
+        <item name="android:navigationBarColor">@color/ktox_bg</item>
+    </style>
+
+    <style name="KTOX.Section" parent="">
+        <item name="android:textColor">@color/ktox_crimson_bright</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.2</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+    </style>
+
+    <style name="KTOX.Badge" parent="">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:fontFamily">sans-serif-condensed</item>
+    </style>
+
+    <style name="KTOX.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/ktox_surface</item>
+        <item name="strokeColor">@color/ktox_outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">10dp</item>
+    </style>
+</resources>
