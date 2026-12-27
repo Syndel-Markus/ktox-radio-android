@@ -32,11 +32,11 @@ object IcecastParser {
         return IcecastMount(
             path = path,
             listenUrl = listenUrl,
-            serverName = o.optStringOrNull("server_name"),
-            description = o.optStringOrNull("server_description"),
-            genre = o.optStringOrNull("genre"),
-            title = o.optStringOrNull("title"),
-            artist = o.optStringOrNull("artist"),
+            serverName = o.optTextOrNull("server_name"),
+            description = o.optTextOrNull("server_description"),
+            genre = o.optTextOrNull("genre"),
+            title = o.optTextOrNull("title"),
+            artist = o.optTextOrNull("artist"),
             serverType = o.optStringOrNull("server_type"),
             streamStart = o.optStringOrNull("stream_start_iso8601") ?: o.optStringOrNull("stream_start"),
             bitrateKbps = leadingInt(o.opt("bitrate")) ?: leadingInt(o.opt("ice-bitrate")) ?: audioInfo["bitrate"]
@@ -73,6 +73,9 @@ object IcecastParser {
         is Number -> v.toInt()
         else -> Regex("^\\s*(\\d+)").find(v.toString())?.groupValues?.get(1)?.toIntOrNull()
     }
+
+    /** Display text: HTML entities decoded, mojibake repaired, control characters removed. */
+    private fun JSONObject.optTextOrNull(key: String): String? = TextClean.clean(optStringOrNull(key))
 
     private fun JSONObject.optStringOrNull(key: String): String? {
         if (!has(key) || isNull(key)) return null

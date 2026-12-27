@@ -41,6 +41,7 @@ import `in`.ktox.radio.data.KtoxLiveMode
 import `in`.ktox.radio.data.StationDirectory
 import `in`.ktox.radio.data.Stations
 import `in`.ktox.radio.data.StatusRepository
+import `in`.ktox.radio.data.TextClean
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 
@@ -79,7 +80,7 @@ class PlaybackService : MediaSessionService() {
         val sessionActivity = PendingIntent.getActivity(
             this, 0, activityIntent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
-        mediaSession = MediaSession.Builder(this, player)
+        mediaSession = MediaSession.Builder(this, CleanMetadataPlayer(player))
             .setCallback(SessionCallback())
             .setSessionActivity(sessionActivity)
             .build()
@@ -150,7 +151,7 @@ class PlaybackService : MediaSessionService() {
         val wanted = old.playWhenReady && item != null
         cancelReconnect()
         val fresh = buildPlayer()
-        mediaSession?.player = fresh
+        mediaSession?.player = CleanMetadataPlayer(fresh)
         player = fresh
         old.removeListener(playerListener)
         old.removeAnalyticsListener(analyticsListener)
@@ -190,7 +191,7 @@ class PlaybackService : MediaSessionService() {
             return StationItems.build(Stations.ID_KTOX_LIVE, Stations.NAME_KTOX_LIVE, ktoxLiveUrlFor(StatusRepository.directory.value, false))
         }
         val uri = item.requestMetadata.mediaUri ?: item.localConfiguration?.uri ?: return item
-        val name = item.mediaMetadata.station?.toString() ?: item.mediaMetadata.artist?.toString() ?: item.mediaId
+        val name = TextClean.clean(item.mediaMetadata.station) ?: TextClean.clean(item.mediaMetadata.artist) ?: item.mediaId
         return StationItems.build(item.mediaId, name, uri.toString())
     }
 
@@ -248,14 +249,14 @@ class PlaybackService : MediaSessionService() {
         }
 
         override fun onMediaMetadataChanged(mediaMetadata: MediaMetadata) {
-            val t = mediaMetadata.title?.toString()?.takeIf { it.isNotBlank() }
+            val t = TextClean.clean(mediaMetadata.title)
             if (t != null) PlaybackStore.update { it.copy(title = t) }
         }
 
         override fun onMetadata(metadata: Metadata) {
             for (i in 0 until metadata.length()) {
                 when (val e = metadata.get(i)) {
-                    is IcyInfo -> e.title?.takeIf { it.isNotBlank() }?.let { t -> PlaybackStore.update { it.copy(title = t) } }
+                    is IcyInfo -> TextClean.clean(e.title)?.let { t -> PlaybackStore.update { it.copy(title = t) } }
                     is IcyHeaders -> if (e.bitrate > 0) PlaybackStore.update { it.copy(bitrateBps = it.bitrateBps ?: e.bitrate) }
                 }
             }
@@ -436,7 +437,7 @@ class PlaybackService : MediaSessionService() {
         PlaybackStore.update {
             it.copy(
                 stationId = id,
-                stationName = item?.mediaMetadata?.station?.toString() ?: item?.mediaMetadata?.artist?.toString(),
+                stationName = TextClean.clean(item?.mediaMetadata?.station) ?: TextClean.clean(item?.mediaMetadata?.artist),
                 modeLabel = mode,
                 status = status,
                 isPlaying = player.isPlaying,

@@ -1,0 +1,2 @@
+Fixed song titles and station info showing raw HTML codes (like &#27744;) instead of the real characters (池).
+Repaired garbled characters in SDR radio text and removed invisible control characters.

@@ -34,7 +34,9 @@ object StatusRepository {
             conn.useCaches = false
             val code = conn.responseCode
             if (code !in 200..299) throw IllegalStateException("HTTP $code")
-            return conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            // Icecast serves status-json.xsl as UTF-8; decode the raw bytes explicitly (never the platform default).
+            val bytes = conn.inputStream.use { it.readBytes() }
+            return String(bytes, Charsets.UTF_8)
         } finally {
             conn.disconnect()
         }

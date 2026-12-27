@@ -55,7 +55,7 @@ keyPassword=...
 - Builds with the Gradle wrapper from source, no prebuilt binaries, no proprietary dependencies.
 - `dependenciesInfo { includeInApk = false }` is set so the APK carries no Google-encrypted dependency blob.
 - Store listing text lives in `fastlane/metadata/android/en-US/` (F-Droid picks this up automatically).
-- Suggested fdroiddata recipe once the source is in a public git repo with a `v1.0.0` tag:
+- Suggested fdroiddata recipe once the source is in a public git repo with a `v1.0.1` tag:
 
 ```yaml
 Categories:
@@ -66,17 +66,17 @@ RepoType: git
 Repo: https://github.com/Syndel-Markus/ktox-radio-android.git
 
 Builds:
-  - versionName: 1.0.0
-    versionCode: 1
-    commit: v1.0.0
+  - versionName: 1.0.1
+    versionCode: 2
+    commit: v1.0.1
     subdir: app
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 1.0.0
-CurrentVersionCode: 1
+CurrentVersion: 1.0.1
+CurrentVersionCode: 2
 ```
 
 - Expected anti-features: none. The app only talks to the KTOX Icecast server (Icecast is free software).
